@@ -1,4 +1,5 @@
-import sys, tempfile, unittest
+import os, sys, tempfile, unittest
+os.environ['SONAR']='0'
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent))
 import crew
