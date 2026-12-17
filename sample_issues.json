@@ -1,0 +1,2 @@
+[{"key":"SAMPLE-1","severity":"MAJOR","rule":"python:S1481","message":"Remove unused local variable","component":"sample_target/app.py","line":3},
+ {"key":"SAMPLE-2","severity":"MINOR","rule":"python:S1172","message":"Remove unused function parameter","component":"sample_target/app.py","line":6}]
