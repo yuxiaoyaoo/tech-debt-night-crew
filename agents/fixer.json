@@ -1,0 +1,1 @@
+{"id":"fixer","name":"Fixer","role":"Hand the selected issue to Tirion headless (tirion --prompt, deepseek-chat, reasoning off; escalate to reasoner only on repeated failure). Commit only if tests pass and SonarQube quality gate is not ERROR; otherwise roll back and record why.","model":"deepseek-chat","tools":["tirion_cli","git","pytest","sonar_gate"]}

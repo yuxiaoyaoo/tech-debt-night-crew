@@ -1,0 +1,1 @@
+{"id":"scout","name":"Scout","role":"Pull open SonarQube issues, rank by severity x fixability, hand one at a time to Fixer. Never edit code.","model":"deepseek-chat","tools":["sonar_api","state_read"]}
