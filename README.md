@@ -1,18 +1,57 @@
 # Tech Debt Night Crew (Night Shift hackathon)
 
-Omega dual-agent night crew: **Scout** ranks open SonarQube issues,
-**Fixer** hands each to Tirion headless (`tirion --prompt`, DeepSeek),
-commits only when tests pass and the SonarQube quality gate is not
-ERROR, otherwise rolls back and records why. Checkpoint after every
-issue (`state.json`, atomic write) -> kill/restart resumes without
-redoing finished work. Timestamped JSONL log in `runs/`, honest
-morning report at the end.
+An Omega-supervised two-agent night crew that pays down tech debt while
+you sleep — and proves it in the morning.
+
+**Scout** (Omega agent, `omega.agent.json`, DeepSeek) ranks open
+SonarQube issues by severity × fixability and picks the next fix.
+**Fixer** hands it to Tirion headless (`tirion --prompt`, DeepSeek,
+reasoning off; escalate only on repeated failure). The change is
+committed **only if tests pass and the SonarQube quality gate is not
+ERROR**; otherwise it is rolled back and the reason recorded. This is
+the "Best" collaboration tier: Omega decides, Tirion edits, SonarQube
+gates every merge.
+
+## Architecture
+
+    SonarQube Cloud API ──► Scout (Omega run, per round)
+    (public project,              │ picks 1 issue
+     tokenless read)              ▼
+                            Fixer ──► tirion --prompt (headless edit)
+                                      │
+                                      ▼
+                            tests + quality gate ──► commit / rollback
+                                      │
+                            state.json checkpoint (atomic, every issue)
+                                      │
+                            runs/*.jsonl + morning report
+
+- **Power-cut safe**: checkpoint after every issue; kill/restart
+  resumes without redoing finished work (verified by simulation).
+- **Unattended**: 18 rounds × 25 min ≈ 6h+; no human input mid-run.
+- **Honest morning report**: fixed / rolled-back / needs-human, with
+  gate status — no silent failures.
+- **Sample target**: `sample_target/` is a small legacy shop codebase
+  (billing/inventory/users/reports, 23 tests) carrying ~18 real
+  fixable smells, so a full night has a real queue. The same loop
+  runs against any repo via `TARGET_REPO`.
 
 ## Run
-    export PATH="$HOME/.local/bin:$PATH"
-    export TIRION_HOME=/tmp/tirion-nightshift  # 0700; Tirion refuses group-writable parents (home/workspace), /tmp sticky-bit passes
-    export SONAR_TOKEN=... SONAR_PROJECT=... TARGET_REPO=/path/to/repo
-    python3 crew.py            # 18 rounds x 25 min ≈ 6h+ unattended
-    DRY_RUN=1 python3 crew.py  # no model calls
 
-Without SONAR_* it uses `sample_issues.json` against `sample_target/`.
+    export PATH="$HOME/.local/bin:$PATH"
+    ./run_night.sh        # Omega kickoff + 18-round unattended loop
+    DRY_RUN=1 python3 crew.py   # no model calls, sample queue with SONAR=0
+
+SonarQube project: `yuxiaoyaoo_tech-debt-night-crew` (public;
+issues/gate/measures readable via API without a token — verified
+2026-12-17). Set `SONAR_TOKEN` only for private projects.
+`TIRION_HOME` defaults under the system temp dir (Tirion refuses
+group-writable parents).
+
+## Demo plan (≤3 min)
+
+1. Kickoff: `run_night.sh`, Omega event stream + Scout's first pick.
+2. One full round live: Tirion edit → tests → gate → commit.
+3. Power-cut: kill mid-run, restart, show resume skipping done work.
+4. Morning report + SonarQube dashboard before/after.
+5. The 6h run log (`runs/`) as unattended evidence.

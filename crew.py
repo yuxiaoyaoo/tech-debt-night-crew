@@ -10,7 +10,7 @@ issue keys; kill/restart skips completed work (power-cut test).
 Env: SONAR_TOKEN, SONAR_PROJECT, SONAR_HOST (default sonarcloud.io),
      TIRION_HOME (default ./.tirion-home), TARGET_REPO, DRY_RUN=1
 """
-import json, os, subprocess, sys, time
+import json, os, subprocess, sys, tempfile, time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -35,31 +35,34 @@ def save_state(s):  # atomic checkpoint
 # --- Scout: fetch + rank issues -------------------------------------------
 def scout_issues():
     """SonarQube Cloud API if configured, else local sample queue."""
-    token, proj = os.getenv("SONAR_TOKEN"), os.getenv("SONAR_PROJECT")
-    if token and proj:
+    token = os.getenv("SONAR_TOKEN")
+    proj = os.getenv("SONAR_PROJECT", "yuxiaoyaoo_tech-debt-night-crew")
+    if os.getenv("SONAR", "1") == "1":
         import urllib.request, base64
         host = os.getenv("SONAR_HOST", "https://sonarcloud.io")
         url = f"{host}/api/issues/search?componentKeys={proj}&resolved=false&ps=100"
-        req = urllib.request.Request(url, headers={
-            "Authorization": "Basic " + base64.b64encode(f"{token}:".encode()).decode()})
+        headers = ({"Authorization": "Basic " + base64.b64encode(f"{token}:".encode()).decode()}
+                   if token else {})  # public project: API works tokenless (verified 2026-12-17)
+        req = urllib.request.Request(url, headers=headers)
         data = json.load(urllib.request.urlopen(req, timeout=30))
         issues = [{"key": i["key"], "severity": i["severity"], "rule": i["rule"],
                    "message": i["message"], "component": i["component"],
                    "line": i.get("line")} for i in data["issues"]]
     else:
         issues = json.loads((ROOT / "sample_issues.json").read_text())
-        log("scout_fallback", reason="no SONAR_TOKEN/PROJECT, using sample queue")
+        log("scout_fallback", reason="SONAR=0, using sample queue")
     return sorted(issues, key=lambda i: -SEVERITY.get(i["severity"], 0))
 
 def gate_status():
     """Quality gate via Sonar API; 'UNKNOWN' when unconfigured (dry runs)."""
-    token, proj = os.getenv("SONAR_TOKEN"), os.getenv("SONAR_PROJECT")
-    if not (token and proj): return "UNKNOWN"
+    token = os.getenv("SONAR_TOKEN")
+    proj = os.getenv("SONAR_PROJECT", "yuxiaoyaoo_tech-debt-night-crew")
     import urllib.request, base64
     host = os.getenv("SONAR_HOST", "https://sonarcloud.io")
     req = urllib.request.Request(
         f"{host}/api/qualitygates/project_status?projectKey={proj}",
-        headers={"Authorization": "Basic " + base64.b64encode(f"{token}:".encode()).decode()})
+        headers=({"Authorization": "Basic " + base64.b64encode(f"{token}:".encode()).decode()}
+                 if token else {}))
     return json.load(urllib.request.urlopen(req, timeout=30))["projectStatus"]["status"]
 
 # --- Fixer: Tirion headless fix, verify, commit/rollback -------------------
@@ -72,7 +75,7 @@ def fix_issue(issue, target: Path):
               f"in {issue['component']}:{issue.get('line')}")
     if os.getenv("DRY_RUN"):
         log("fix_dry_run", key=issue["key"], prompt=prompt); return "dry-run"
-    env = {**os.environ, "TIRION_HOME": os.getenv("TIRION_HOME", "/tmp/tirion-nightshift"),
+    env = {**os.environ, "TIRION_HOME": os.getenv("TIRION_HOME", str(Path(tempfile.gettempdir()) / "tirion-nightshift")),
            "PATH": f"{Path.home()}/.local/bin:" + os.environ["PATH"]}
     r = subprocess.run(["tirion", "--prompt", prompt,
                         "--build-provider-profile", "deepseek",
@@ -87,9 +90,30 @@ def fix_issue(issue, target: Path):
     gate = gate_status()
     if gate == "ERROR":
         run(["git", "checkout", "--", "."], target); return "gate-failed-rolled-back"
-    run(["git", "add", "-A"], target)
+    run(["git", "add", "-A", "--", "."], target)
     run(["git", "commit", "-m", f"night-crew: fix {issue['rule']} ({issue['key']})"], target)
     return f"committed gate={gate}"
+
+def omega_pick(queue):
+    """Omega agent (omega.agent.json, DeepSeek) picks next issue; deterministic fallback."""
+    if os.getenv("OMEGA", "1") != "1" or os.getenv("DRY_RUN"): return queue[0]
+    top = queue[:5]
+    prompt = ("You are Scout. Pick the single best next tech-debt fix (severity x fixability, "
+              "smallest safe change). Reply with only its key. Candidates: " +
+              json.dumps([{k: i[k] for k in ("key", "severity", "rule", "message")} for i in top]))
+    env = {**os.environ, "PATH": f"{Path.home()}/.local/bin:" + os.environ["PATH"]}
+    try:
+        r = subprocess.run(["omega", "run", "--spec", str(ROOT / "omega.agent.json"),
+                            "--backend", "deepseek", "--model", "deepseek-chat",
+                            "--input", prompt, "--events"],
+                           cwd=ROOT, capture_output=True, text=True, timeout=300, env=env)
+        out = r.stdout + r.stderr
+        log("omega_pick", rc=r.returncode, tail=out[-400:])
+        for i in top:
+            if i["key"] in out: return i
+    except Exception as e:
+        log("omega_pick_failed", error=str(e))
+    return queue[0]
 
 def morning_report(state):
     lines = [f"# Morning report — {ts()}", "",
@@ -108,7 +132,7 @@ def main(rounds=18, interval_s=1500):
         queue = [i for i in scout_issues() if i["key"] not in state["done"]]
         log("round", n=rnd + 1, queue=len(queue))
         if not queue: break
-        issue = queue[0]
+        issue = omega_pick(queue)
         result = fix_issue(issue, target)
         state["done"][issue["key"]] = {**issue, "result": result, "ts": ts()}
         save_state(state)  # checkpoint after every issue -> power-cut safe

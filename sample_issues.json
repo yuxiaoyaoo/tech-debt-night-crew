@@ -1,2 +1,146 @@
-[{"key":"SAMPLE-1","severity":"MAJOR","rule":"python:S1481","message":"Remove unused local variable","component":"sample_target/app.py","line":3},
- {"key":"SAMPLE-2","severity":"MINOR","rule":"python:S1172","message":"Remove unused function parameter","component":"sample_target/app.py","line":6}]
+[
+ {
+  "key": "SAMPLE-1",
+  "severity": "MINOR",
+  "rule": "python:S1172",
+  "message": "Remove unused function parameter 'unused_flag'",
+  "component": "sample_target/app.py",
+  "line": 4
+ },
+ {
+  "key": "SAMPLE-2",
+  "severity": "MINOR",
+  "rule": "python:S1128",
+  "message": "Remove unused imports (json, os)",
+  "component": "sample_target/billing.py",
+  "line": 2
+ },
+ {
+  "key": "SAMPLE-3",
+  "severity": "MAJOR",
+  "rule": "python:S1123",
+  "message": "Mutable default argument 'discounts'",
+  "component": "sample_target/billing.py",
+  "line": 6
+ },
+ {
+  "key": "SAMPLE-4",
+  "severity": "MINOR",
+  "rule": "python:S2201",
+  "message": "Compare to None with 'is'",
+  "component": "sample_target/billing.py",
+  "line": 16
+ },
+ {
+  "key": "SAMPLE-5",
+  "severity": "MAJOR",
+  "rule": "python:S5754",
+  "message": "Bare except catches BaseException; catch Exception",
+  "component": "sample_target/billing.py",
+  "line": 28
+ },
+ {
+  "key": "SAMPLE-6",
+  "severity": "INFO",
+  "rule": "python:S1135",
+  "message": "Complete the TODO: unify refund_total with invoice_total",
+  "component": "sample_target/billing.py",
+  "line": 44
+ },
+ {
+  "key": "SAMPLE-7",
+  "severity": "MINOR",
+  "rule": "python:S1643",
+  "message": "Use join instead of string concatenation in a loop",
+  "component": "sample_target/inventory.py",
+  "line": 29
+ },
+ {
+  "key": "SAMPLE-8",
+  "severity": "MINOR",
+  "rule": "python:S1172",
+  "message": "Remove unused function parameter 'warehouse'",
+  "component": "sample_target/inventory.py",
+  "line": 33
+ },
+ {
+  "key": "SAMPLE-9",
+  "severity": "MINOR",
+  "rule": "python:S1481",
+  "message": "Remove unused local variable 'unused_counter'",
+  "component": "sample_target/inventory.py",
+  "line": 48
+ },
+ {
+  "key": "SAMPLE-10",
+  "severity": "MINOR",
+  "rule": "python:S2201",
+  "message": "Compare to None with 'is'",
+  "component": "sample_target/users.py",
+  "line": 6
+ },
+ {
+  "key": "SAMPLE-11",
+  "severity": "MINOR",
+  "rule": "python:S2201",
+  "message": "Compare to None with 'is'",
+  "component": "sample_target/users.py",
+  "line": 16
+ },
+ {
+  "key": "SAMPLE-12",
+  "severity": "MINOR",
+  "rule": "python:S2201",
+  "message": "Simplify boolean comparison '== True'",
+  "component": "sample_target/users.py",
+  "line": 24
+ },
+ {
+  "key": "SAMPLE-13",
+  "severity": "INFO",
+  "rule": "python:S1135",
+  "message": "Complete the TODO: proper password KDF",
+  "component": "sample_target/users.py",
+  "line": 37
+ },
+ {
+  "key": "SAMPLE-14",
+  "severity": "MINOR",
+  "rule": "python:S1192",
+  "message": "Duplicated money formatting; reuse money()",
+  "component": "sample_target/reports.py",
+  "line": 8
+ },
+ {
+  "key": "SAMPLE-15",
+  "severity": "MAJOR",
+  "rule": "python:S5754",
+  "message": "Catch specific exception (ZeroDivisionError) in percent()",
+  "component": "sample_target/reports.py",
+  "line": 38
+ },
+ {
+  "key": "SAMPLE-16",
+  "severity": "MINOR",
+  "rule": "python:S109",
+  "message": "Extract magic numbers in late_fee to named constants",
+  "component": "sample_target/billing.py",
+  "line": 35
+ },
+ {
+  "key": "SAMPLE-17",
+  "severity": "MINOR",
+  "rule": "python:S109",
+  "message": "Extract grade thresholds to named constants",
+  "component": "sample_target/reports.py",
+  "line": 17
+ },
+ {
+  "key": "SAMPLE-18",
+  "severity": "MINOR",
+  "rule": "python:S1066",
+  "message": "Simplify age_group branching / extract thresholds",
+  "component": "sample_target/users.py",
+  "line": 44
+ }
+]
