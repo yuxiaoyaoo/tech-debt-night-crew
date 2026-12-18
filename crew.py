@@ -75,7 +75,7 @@ def fix_issue(issue, target: Path):
               f"in {issue['component']}:{issue.get('line')}")
     if os.getenv("DRY_RUN"):
         log("fix_dry_run", key=issue["key"], prompt=prompt); return "dry-run"
-    env = {**os.environ, "TIRION_HOME": os.getenv("TIRION_HOME", str(Path(tempfile.gettempdir()) / "tirion-nightshift")),
+    env = {**os.environ, "TIRION_HOME": os.getenv("TIRION_HOME", str(Path.home() / ".tirion-nightshift")),
            "PATH": f"{Path.home()}/.local/bin:" + os.environ["PATH"]}
     r = subprocess.run(["tirion", "--prompt", prompt,
                         "--build-provider-profile", "deepseek",
