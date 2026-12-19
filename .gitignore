@@ -1,10 +1,6 @@
 .tirion-home/
 state.json
-runs/*.jsonl
-runs/morning-report-*.md
 __pycache__/
 .env
 *.key
 .omega/
-runs/*.log
-runs/omega-events.jsonl

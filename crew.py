@@ -75,7 +75,7 @@ def fix_issue(issue, target: Path):
               f"in {issue['component']}:{issue.get('line')}")
     if os.getenv("DRY_RUN"):
         log("fix_dry_run", key=issue["key"], prompt=prompt); return "dry-run"
-    env = {**os.environ, "TIRION_HOME": os.getenv("TIRION_HOME", str(Path.home() / ".tirion-nightshift")),
+    env = {**os.environ, "TIRION_HOME": os.getenv("TIRION_HOME", "/tmp/tirion-nightshift-home"),
            "PATH": f"{Path.home()}/.local/bin:" + os.environ["PATH"]}
     r = subprocess.run(["tirion", "--prompt", prompt,
                         "--build-provider-profile", "deepseek",
@@ -83,7 +83,9 @@ def fix_issue(issue, target: Path):
                         "--reasoning-effort", "off"],
                        cwd=target, capture_output=True, text=True, timeout=1800, env=env)
     log("tirion_done", key=issue["key"], rc=r.returncode, tail=(r.stdout+r.stderr)[-500:])
-    if r.returncode != 0: return "tirion-failed"
+    if r.returncode != 0:
+        run(["git", "checkout", "--", "."], target)  # failed fix may leave dirty edits; never let next round commit them
+        return "tirion-failed-rolled-back"
     tests = run([sys.executable, "-m", "unittest", "discover", "-q"], target, 600)
     if tests.returncode != 0:
         run(["git", "checkout", "--", "."], target); return "tests-failed-rolled-back"

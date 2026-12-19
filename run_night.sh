@@ -5,9 +5,13 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 export PATH="$HOME/.local/bin:$PATH"
-# Persistent Tirion home (DeepSeek profile lives here; /tmp default was empty
-# and would fail every fix — verified 2026-12-18 precheck).
-export TIRION_HOME="${TIRION_HOME:-$HOME/.tirion-nightshift}"
+# Tirion refuses a home under ~ (group-writable parent; verified 2026-12-19
+# rehearsal: every fix failed). Keep the persistent DeepSeek profile in
+# ~/.tirion-nightshift and stage a private copy under /tmp each start.
+export TIRION_HOME="${TIRION_HOME:-/tmp/tirion-nightshift-home}"
+if [ ! -d "$TIRION_HOME" ] && [ -d "$HOME/.tirion-nightshift" ]; then
+  cp -r "$HOME/.tirion-nightshift" "$TIRION_HOME" && chmod 700 "$TIRION_HOME"
+fi
 # Sonar project currently has 0 open issues, so Scout must use the local
 # 18-issue sample queue or the run ends immediately (gate still checks Sonar).
 export SONAR="${SONAR:-0}"

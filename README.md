@@ -45,8 +45,8 @@ gates every merge.
 SonarQube project: `yuxiaoyaoo_tech-debt-night-crew` (public;
 issues/gate/measures readable via API without a token — verified
 2026-12-17). Set `SONAR_TOKEN` only for private projects.
-`TIRION_HOME` defaults under the system temp dir (Tirion refuses
-group-writable parents).
+`TIRION_HOME` defaults to `~/.tirion-nightshift` (persistent; Tirion
+refuses group-writable parents, and a temp-dir home loses auth).
 
 ## Demo plan (≤3 min)
 
