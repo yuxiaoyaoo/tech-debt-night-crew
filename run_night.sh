@@ -8,12 +8,16 @@ export PATH="$HOME/.local/bin:$PATH"
 # Tirion refuses a home under ~ (group-writable parent; verified 2026-12-19
 # rehearsal: every fix failed). Keep the persistent DeepSeek profile in
 # ~/.tirion-nightshift and stage a private copy under /tmp each start.
-export TIRION_HOME="${TIRION_HOME:-/tmp/tirion-nightshift-home}"
-if [ ! -d "$TIRION_HOME" ] && [ -d "$HOME/.tirion-nightshift" ]; then
-  cp -r "$HOME/.tirion-nightshift" "$TIRION_HOME" && chmod 700 "$TIRION_HOME"
+if [[ -z "${TIRION_HOME:-}" ]]; then
+  TIRION_HOME="$(mktemp -d /tmp/tirion-nightshift.XXXXXX)"  # private 0700 staging dir
+  export TIRION_HOME
+  if [[ -d "$HOME/.tirion-nightshift" ]]; then
+    cp -r "$HOME/.tirion-nightshift/." "$TIRION_HOME/"
+  fi
 fi
-# Sonar project currently has 0 open issues, so Scout must use the local
-# 18-issue sample queue or the run ends immediately (gate still checks Sonar).
+# Scout uses the local 18-issue sample queue (SONAR=0); the quality gate
+# still checks Sonar, so the gate must be OK before the formal run starts
+# or crew.py rolls back every fix (gate-failed-rolled-back).
 export SONAR="${SONAR:-0}"
 export SONAR_PROJECT="${SONAR_PROJECT:-yuxiaoyaoo_tech-debt-night-crew}"
 export TARGET_REPO="${TARGET_REPO:-$PWD/sample_target}"

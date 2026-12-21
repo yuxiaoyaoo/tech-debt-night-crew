@@ -75,7 +75,9 @@ def fix_issue(issue, target: Path):
               f"in {issue['component']}:{issue.get('line')}")
     if os.getenv("DRY_RUN"):
         log("fix_dry_run", key=issue["key"], prompt=prompt); return "dry-run"
-    env = {**os.environ, "TIRION_HOME": os.getenv("TIRION_HOME", "/tmp/tirion-nightshift-home"),
+    # TIRION_HOME is staged by run_night.sh into a private mktemp dir;
+    # mkdtemp (0700) is the safe fallback, never a fixed public path.
+    env = {**os.environ, "TIRION_HOME": os.getenv("TIRION_HOME") or tempfile.mkdtemp(prefix="tirion-nightshift-"),
            "PATH": f"{Path.home()}/.local/bin:" + os.environ["PATH"]}
     r = subprocess.run(["tirion", "--prompt", prompt,
                         "--build-provider-profile", "deepseek",
