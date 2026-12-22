@@ -63,7 +63,17 @@ def gate_status():
         f"{host}/api/qualitygates/project_status?projectKey={proj}",
         headers=({"Authorization": "Basic " + base64.b64encode(f"{token}:".encode()).decode()}
                  if token else {}))
-    return json.load(urllib.request.urlopen(req, timeout=30))["projectStatus"]["status"]
+    # A transient network timeout must not kill the night (2026-12-22
+    # round 3 crashed here): retry, then report UNKNOWN honestly --
+    # fix_issue commits only when gate is not ERROR, and the result
+    # string records gate=UNKNOWN so the morning report shows it.
+    for attempt in range(3):
+        try:
+            return json.load(urllib.request.urlopen(req, timeout=30))["projectStatus"]["status"]
+        except Exception as e:
+            log("gate_check_failed", attempt=attempt + 1, error=str(e))
+            if attempt < 2: time.sleep(20)
+    return "UNKNOWN"
 
 # --- Fixer: Tirion headless fix, verify, commit/rollback -------------------
 def run(cmd, cwd, timeout=1800):

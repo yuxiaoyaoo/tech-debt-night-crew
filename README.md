@@ -27,8 +27,16 @@ gates every merge.
                             runs/*.jsonl + morning report
 
 - **Power-cut safe**: checkpoint after every issue; kill/restart
-  resumes without redoing finished work (verified by simulation).
-- **Unattended**: 18 rounds × 25 min ≈ 6h+; no human input mid-run.
+  resumes without redoing finished work. Proven for real on the
+  formal night run: three mid-night interruptions, three resumes
+  from `state.json`, zero finished issues redone.
+- **Unattended**: formal run 2026-12-22 22:00:44 CST →
+  2026-12-23 04:11:50 CST (6h 11m, `runs/night-crew.jsonl`):
+  **18/18 issues fixed and committed, 0 rollbacks, 0 needs-human**,
+  tests 23/23 green after, Sonar gate OK before and after,
+  total DeepSeek cost ≈ $0.03. 12 fixes recorded gate=OK; 6 recorded
+  gate=UNKNOWN when the SonarCloud API timed out mid-round — the log
+  says so instead of hiding it.
 - **Honest morning report**: fixed / rolled-back / needs-human, with
   gate status — no silent failures.
 - **Sample target**: `sample_target/` is a small legacy shop codebase
@@ -45,8 +53,9 @@ gates every merge.
 SonarQube project: `yuxiaoyaoo_tech-debt-night-crew` (public;
 issues/gate/measures readable via API without a token — verified
 2026-12-17). Set `SONAR_TOKEN` only for private projects.
-`TIRION_HOME` defaults to `~/.tirion-nightshift` (persistent; Tirion
-refuses group-writable parents, and a temp-dir home loses auth).
+`run_night.sh` stages the persistent `~/.tirion-nightshift` profile
+into a private `/tmp` dir each start (Tirion refuses group-writable
+parents) and relinks the workspace if the volume identity changed.
 
 ## Demo plan (≤3 min)
 
