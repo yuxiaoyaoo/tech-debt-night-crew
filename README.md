@@ -1,5 +1,7 @@
 # Tech Debt Night Crew (Night Shift hackathon)
 
+Demo (2:50): https://www.loom.com/share/efa972aeddd24481bbead7119d901d73
+
 An Omega-supervised two-agent night crew that pays down tech debt while
 you sleep — and proves it in the morning.
 
