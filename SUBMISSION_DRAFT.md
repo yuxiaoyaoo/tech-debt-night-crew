@@ -40,22 +40,30 @@ lists fixed / rolled-back / needs-human honestly — no silent failures.
 4. Morning report + Sonar dashboard before/after + 6h log. (2:15-3:00)
 
 ## X post draft (keyboard bonus entry; user approved posting if prize is worth it)
-Built a night crew for tech debt at @WeMakeDevs Night Shift 🌙
-Omega Scout ranks SonarQube issues, Tirion fixes them, quality gate
-decides commit or rollback — unattended for 6+ hours, morning report
-at dawn. Repo: https://github.com/yuxiaoyaoo/tech-debt-night-crew
+Built a night crew for tech debt at the @WeMakeDevs Night Shift 🌙
+
+Omega's Scout ranks SonarQube issues → Tirion fixes them → quality gate decides commit or rollback. Ran unattended 6h11m overnight: 18 fixed, 0 rolled back, morning report at dawn. Checkpointed, so a power cut just resumes.
+
+Repo: https://github.com/yuxiaoyaoo/tech-debt-night-crew
+#NightShift #SonarQube
 
 ## LinkedIn post draft
-For the WeMakeDevs Night Shift hackathon I built Tech Debt Night Crew:
-a two-agent system (Omega + Tirion) that works through SonarQube issues
-overnight, committing only changes that pass tests and the quality
-gate, checkpointing after every issue so it survives a power cut.
-Morning report included. Repo: https://github.com/yuxiaoyaoo/tech-debt-night-crew
+For the WeMakeDevs Night Shift hackathon I built Tech Debt Night Crew — a two-agent system that pays down tech debt while you sleep, and proves it in the morning.
+
+How it works: an Omega-supervised Scout ranks open SonarQube issues by severity × fixability; a Fixer hands each pick to Tirion headless; the change is committed only if tests pass and the SonarQube quality gate stays green — otherwise it's rolled back with the reason recorded. State is checkpointed after every issue, so a power cut mid-night resumes without redoing finished work.
+
+The formal run: 6h11m unattended, 18 issues fixed, 0 rolled back, 0 flagged for humans, total model cost $0.03.
+
+Repo: https://github.com/yuxiaoyaoo/tech-debt-night-crew
+
+#NightShift #WeMakeDevs #SonarQube #AIAgents
 
 ## Pre-submit checklist
-- [ ] Final code pushed to GitHub (browser upload; local git has no credentials)
-- [ ] README numbers match the actual night run
-- [ ] Demo video <= 3:00, link works logged-out
+- [x] Final code + runs/ logs pushed to GitHub (browser upload,
+      ee3b2af 2026-12-23 09:41 CST; local git has no credentials)
+- [x] README numbers match the actual night run
+- [ ] Demo video <= 3:00 (demo.mp4 made, 2:50, 1280x720, local),
+      link uploaded + works logged-out
 - [ ] X + LinkedIn posts live, URLs pasted into submission form
 - [ ] Omega repo starred (Apple HomeView draw, user said they would star)
 - [ ] Submit before 2026-12-24 02:29 CST; screenshot confirmation
