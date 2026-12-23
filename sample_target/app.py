@@ -1,5 +1,5 @@
 def total(prices):
     return sum(prices)
 
-def greet(name, unused_flag=True):
+def greet(name):
     return f"hello {name}"

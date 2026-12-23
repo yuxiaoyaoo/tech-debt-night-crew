@@ -6,21 +6,27 @@ def money(amount):
 
 
 def sales_line(name, amount):
-    return name + ": $" + format(amount, ".2f")
+    return name + ": " + money(amount)
 
 
 def refund_line(name, amount):
-    return name + ": -$" + format(amount, ".2f")
+    return name + ": -" + money(amount)
+
+
+GRADE_A_THRESHOLD = 90
+GRADE_B_THRESHOLD = 80
+GRADE_C_THRESHOLD = 70
+GRADE_D_THRESHOLD = 60
 
 
 def grade(score):
-    if score >= 90:
+    if score >= GRADE_A_THRESHOLD:
         return "A"
-    elif score >= 80:
+    elif score >= GRADE_B_THRESHOLD:
         return "B"
-    elif score >= 70:
+    elif score >= GRADE_C_THRESHOLD:
         return "C"
-    elif score >= 60:
+    elif score >= GRADE_D_THRESHOLD:
         return "D"
     else:
         return "F"
@@ -35,5 +41,5 @@ def truncate(text, limit=20):
 def percent(part, whole):
     try:
         return round(part / whole * 100, 1)
-    except Exception:
+    except ZeroDivisionError:
         return 0.0

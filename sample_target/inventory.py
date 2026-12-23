@@ -24,13 +24,12 @@ def stock_value(stock):
 
 
 def describe(stock):
-    text = ""
-    for item in stock:
-        text += item["sku"] + ":" + str(item["qty"]) + ";"
-    return text
+    return "".join(
+        item["sku"] + ":" + str(item["qty"]) + ";" for item in stock
+    )
 
 
-def restock(stock, sku, qty, warehouse=None):
+def restock(stock, sku, qty):
     item = find_item(stock, sku)
     if item is None:
         return False
@@ -45,5 +44,4 @@ def audit(stock):
         if item["sku"] in seen:
             dupes.append(item["sku"])
         seen[item["sku"]] = True
-    unused_counter = len(stock)
     return dupes

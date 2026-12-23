@@ -3,7 +3,7 @@ import hashlib
 
 
 def valid_email(email):
-    if email == None:
+    if email is None:
         return False
     if "@" not in email:
         return False
@@ -13,7 +13,7 @@ def valid_email(email):
 
 
 def valid_username(name):
-    if name == None:
+    if name is None:
         return False
     if len(name) < 3:
         return False
@@ -21,9 +21,7 @@ def valid_username(name):
 
 
 def is_admin(user):
-    if user.get("admin") == True:
-        return True
-    return False
+    return bool(user.get("admin"))
 
 
 def display_name(user):
@@ -33,17 +31,34 @@ def display_name(user):
     return user.get("email", "unknown")
 
 
+# scrypt cost parameters (N=2**14, r=8, p=1 ~ 16 MiB per derivation).
+_SCRYPT_N = 2**14
+_SCRYPT_R = 8
+_SCRYPT_P = 1
+
+
 def hash_password(password, salt=""):
-    # TODO: move to a proper KDF
-    return hashlib.sha256((salt + password).encode()).hexdigest()
+    if not isinstance(password, str) or not isinstance(salt, str):
+        raise TypeError("password and salt must be str")
+    return hashlib.scrypt(
+        (salt + password).encode(),
+        salt=b"",
+        n=_SCRYPT_N,
+        r=_SCRYPT_R,
+        p=_SCRYPT_P,
+        dklen=32,
+    ).hex()
+
+
+AGE_BRACKETS = (
+    (13, "child"),
+    (20, "teen"),
+    (65, "adult"),
+)
 
 
 def age_group(age):
-    if age < 13:
-        return "child"
-    elif age < 20:
-        return "teen"
-    elif age < 65:
-        return "adult"
-    else:
-        return "senior"
+    for upper, label in AGE_BRACKETS:
+        if age < upper:
+            return label
+    return "senior"
