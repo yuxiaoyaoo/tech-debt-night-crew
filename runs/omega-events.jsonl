@@ -1,0 +1,42 @@
+{"protocol":"omega-events/v1","type":"run.started","at":"2026-12-22T14:00:43.165Z","run_id":"run_673a0cee-f0ef-4bbc-a888-d69cc2c5ff5d","trace_id":"trace_da2da998-325d-4de5-8a6d-a6dd56f94b07"}
+{"protocol":"omega-events/v1","type":"model.delta","at":"2026-12-22T14:00:44.082Z","text":"Confirmed: Scout ranks issues → Fixer applies via Tirion → commit only if tests pass and gate isn't ERROR (else rollback + reason), checkpoint after each issue, morning report at "}
+{"protocol":"omega-events/v1","type":"model.delta","at":"2026-12-22T14:00:44.086Z","text":"end."}
+{"protocol":"omega-events/v1","type":"model.completed","at":"2026-12-22T14:00:44.088Z"}
+{"protocol":"omega-events/v1","type":"turn.completed","at":"2026-12-22T14:00:44.096Z","usage":{"inputTokens":196,"outputTokens":40,"totalTokens":236}}
+{"protocol":"omega-events/v1","type":"run.finished","at":"2026-12-22T14:00:44.099Z","status":"completed","output":"Confirmed: Scout ranks issues → Fixer applies via Tirion → commit only if tests pass and gate isn't ERROR (else rollback + reason), checkpoint after each issue, morning report at end."}
+{"protocol":"omega-events/v1","type":"run.started","at":"2026-12-22T14:52:32.305Z","run_id":"run_f125adda-cc63-491e-ac12-05ef0d127d16","trace_id":"trace_2c58bd98-92e1-40ad-805f-cf82cc5b55ff"}
+{"protocol":"omega-events/v1","type":"model.delta","at":"2026-12-22T14:52:33.269Z","text":"Plan confirmed: Scout ranks issues, Fixer applies via Tirion with gate-based commit/rollback, checkpoint after each issue, morning report at the "}
+{"protocol":"omega-events/v1","type":"model.delta","at":"2026-12-22T14:52:33.273Z","text":"end."}
+{"protocol":"omega-events/v1","type":"model.completed","at":"2026-12-22T14:52:33.275Z"}
+{"protocol":"omega-events/v1","type":"turn.completed","at":"2026-12-22T14:52:33.279Z","usage":{"inputTokens":196,"outputTokens":32,"totalTokens":228}}
+{"protocol":"omega-events/v1","type":"run.finished","at":"2026-12-22T14:52:33.286Z","status":"completed","output":"Plan confirmed: Scout ranks issues, Fixer applies via Tirion with gate-based commit/rollback, checkpoint after each issue, morning report at the end."}
+{"protocol":"omega-events/v1","type":"run.started","at":"2026-12-22T15:05:33.563Z","run_id":"run_a206a915-c091-405b-97be-7614d9b01457","trace_id":"trace_5a0899c8-9be4-4abf-8a50-9012b7cbaff8"}
+{"protocol":"omega-events/v1","type":"model.delta","at":"2026-12-22T15:05:35.036Z","text":"Plan confirmed: Scout ranks open SonarQube issues by severity × fixability and picks the single best next fix, Fixer applies it via Tirion headless, commits only on passing tests plus non-ERROR quality gate (else rolls back with reason recorded), checkpoint after every issue, and I deliver an honest morning report of fixed, rolled back, and "}
+{"protocol":"omega-events/v1","type":"model.delta","at":"2026-12-22T15:05:35.043Z","text":"human-needed."}
+{"protocol":"omega-events/v1","type":"model.completed","at":"2026-12-22T15:05:35.045Z"}
+{"protocol":"omega-events/v1","type":"turn.completed","at":"2026-12-22T15:05:35.049Z","usage":{"inputTokens":196,"outputTokens":75,"totalTokens":271}}
+{"protocol":"omega-events/v1","type":"run.finished","at":"2026-12-22T15:05:35.052Z","status":"completed","output":"Plan confirmed: Scout ranks open SonarQube issues by severity × fixability and picks the single best next fix, Fixer applies it via Tirion headless, commits only on passing tests plus non-ERROR quality gate (else rolls back with reason recorded), checkpoint after every issue, and I deliver an honest morning report of fixed, rolled back, and human-needed."}
+{"protocol":"omega-events/v1","type":"run.started","at":"2026-12-22T15:07:58.222Z","run_id":"run_0da8a676-1d6f-4d83-985d-b33fcd48edb3","trace_id":"trace_edb6e3df-dfc3-432d-8073-89796635812d"}
+{"protocol":"omega-events/v1","type":"model.delta","at":"2026-12-22T15:07:59.219Z","text":"Plan confirmed: Scout ranks SonarQube issues, Fixer runs Tirion and commits only on passing tests and non-ERROR gate (else rollback with reason), checkpoint after every issue, honest morning report at the "}
+{"protocol":"omega-events/v1","type":"model.delta","at":"2026-12-22T15:07:59.223Z","text":"end."}
+{"protocol":"omega-events/v1","type":"model.completed","at":"2026-12-22T15:07:59.225Z"}
+{"protocol":"omega-events/v1","type":"turn.completed","at":"2026-12-22T15:07:59.233Z","usage":{"inputTokens":196,"outputTokens":46,"totalTokens":242}}
+{"protocol":"omega-events/v1","type":"run.finished","at":"2026-12-22T15:07:59.236Z","status":"completed","output":"Plan confirmed: Scout ranks SonarQube issues, Fixer runs Tirion and commits only on passing tests and non-ERROR gate (else rollback with reason), checkpoint after every issue, honest morning report at the end."}
+{"protocol":"omega-events/v1","type":"run.started","at":"2026-12-22T16:29:16.345Z","run_id":"run_b6a57dd9-0967-43f9-8b1c-e50e295f9af0","trace_id":"trace_70018829-3437-4fcb-8a28-c7ed03587bb6"}
+{"protocol":"omega-events/v1","type":"model.delta","at":"2026-12-22T16:29:17.214Z","text":"Confirmed: Scout ranks issues, Fixer runs Tirion, tests + SonarQube gate decide commit vs rollback, checkpoint after each issue, morning report at end — starting "}
+{"protocol":"omega-events/v1","type":"model.delta","at":"2026-12-22T16:29:17.219Z","text":"now."}
+{"protocol":"omega-events/v1","type":"model.completed","at":"2026-12-22T16:29:17.221Z"}
+{"protocol":"omega-events/v1","type":"turn.completed","at":"2026-12-22T16:29:17.226Z","usage":{"inputTokens":196,"outputTokens":38,"totalTokens":234}}
+{"protocol":"omega-events/v1","type":"run.finished","at":"2026-12-22T16:29:17.232Z","status":"completed","output":"Confirmed: Scout ranks issues, Fixer runs Tirion, tests + SonarQube gate decide commit vs rollback, checkpoint after each issue, morning report at end — starting now."}
+{"protocol":"omega-events/v1","type":"run.started","at":"2026-12-22T17:02:03.317Z","run_id":"run_d1a522e1-d487-45b3-bf29-6087949a222f","trace_id":"trace_77a31d15-1abf-4ede-9e7b-e189227a8be5"}
+{"protocol":"omega-events/v1","type":"model.delta","at":"2026-12-22T17:02:04.320Z","text":"Plan confirmed: Scout ranks open SonarQube issues by severity × fixability and picks one, Fixer applies the smallest safe change via Tirion headless, commit only on passing tests and non-ERROR gate else rollback with reason recorded, checkpoint after every issue, and an honest morning report at the "}
+{"protocol":"omega-events/v1","type":"model.delta","at":"2026-12-22T17:02:04.325Z","text":"end."}
+{"protocol":"omega-events/v1","type":"model.completed","at":"2026-12-22T17:02:04.329Z"}
+{"protocol":"omega-events/v1","type":"turn.completed","at":"2026-12-22T17:02:04.333Z","usage":{"inputTokens":196,"outputTokens":64,"totalTokens":260}}
+{"protocol":"omega-events/v1","type":"run.finished","at":"2026-12-22T17:02:04.337Z","status":"completed","output":"Plan confirmed: Scout ranks open SonarQube issues by severity × fixability and picks one, Fixer applies the smallest safe change via Tirion headless, commit only on passing tests and non-ERROR gate else rollback with reason recorded, checkpoint after every issue, and an honest morning report at the end."}
+{"protocol":"omega-events/v1","type":"run.started","at":"2026-12-22T19:04:01.219Z","run_id":"run_35d5fe2f-a567-4230-88f1-95694effdb3b","trace_id":"trace_1f26eebb-4a10-4650-bdf8-a4d6c0baabcd"}
+{"protocol":"omega-events/v1","type":"model.delta","at":"2026-12-22T19:04:02.311Z","text":"Plan confirmed: Scout ranks, Tirion fixes, tests+gate decide commit/rollback, checkpoint per issue, honest morning "}
+{"protocol":"omega-events/v1","type":"model.delta","at":"2026-12-22T19:04:02.317Z","text":"report."}
+{"protocol":"omega-events/v1","type":"model.completed","at":"2026-12-22T19:04:02.319Z"}
+{"protocol":"omega-events/v1","type":"turn.completed","at":"2026-12-22T19:04:02.325Z","usage":{"inputTokens":196,"outputTokens":27,"totalTokens":223}}
+{"protocol":"omega-events/v1","type":"run.finished","at":"2026-12-22T19:04:02.334Z","status":"completed","output":"Plan confirmed: Scout ranks, Tirion fixes, tests+gate decide commit/rollback, checkpoint per issue, honest morning report."}

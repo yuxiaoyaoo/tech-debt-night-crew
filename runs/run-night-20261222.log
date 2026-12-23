@@ -1,0 +1,235 @@
+AgentSpec valid: omega.agent.json
+{"protocol":"omega-events/v1","type":"run.started","at":"2026-12-22T14:00:43.165Z","run_id":"run_673a0cee-f0ef-4bbc-a888-d69cc2c5ff5d","trace_id":"trace_da2da998-325d-4de5-8a6d-a6dd56f94b07"}
+{"protocol":"omega-events/v1","type":"model.delta","at":"2026-12-22T14:00:44.082Z","text":"Confirmed: Scout ranks issues → Fixer applies via Tirion → commit only if tests pass and gate isn't ERROR (else rollback + reason), checkpoint after each issue, morning report at "}
+{"protocol":"omega-events/v1","type":"model.delta","at":"2026-12-22T14:00:44.086Z","text":"end."}
+{"protocol":"omega-events/v1","type":"model.completed","at":"2026-12-22T14:00:44.088Z"}
+{"protocol":"omega-events/v1","type":"turn.completed","at":"2026-12-22T14:00:44.096Z","usage":{"inputTokens":196,"outputTokens":40,"totalTokens":236}}
+{"protocol":"omega-events/v1","type":"run.finished","at":"2026-12-22T14:00:44.099Z","status":"completed","output":"Confirmed: Scout ranks issues → Fixer applies via Tirion → commit only if tests pass and gate isn't ERROR (else rollback + reason), checkpoint after each issue, morning report at end."}
+ran tech-debt-night-crew (omega.agent.json, model deepseek-chat) · to run it in Studio and see each step: omega dev
+{"ts": "2026-12-22T14:00:44+00:00", "event": "crew_start", "target": "/home/hatch/workspace/nightshift/sample_target", "resumed_done": 1}
+{"ts": "2026-12-22T14:00:44+00:00", "event": "scout_fallback", "reason": "SONAR=0, using sample queue"}
+{"ts": "2026-12-22T14:00:44+00:00", "event": "round", "n": 1, "queue": 17}
+{"ts": "2026-12-22T14:00:46+00:00", "event": "omega_pick", "rc": 0, "tail": "\",\"at\":\"2026-12-22T14:00:46.865Z\",\"usage\":{\"inputTokens\":387,\"outputTokens\":4,\"totalTokens\":391,\"cacheReadInputTokens\":253}}\n{\"protocol\":\"omega-events/v1\",\"type\":\"run.finished\",\"at\":\"2026-12-22T14:00:46.869Z\",\"status\":\"completed\",\"output\":\"SAMPLE-5\"}\nran tech-debt-night-crew (/home/hatch/workspace/nightshift/omega.agent.json, model deepseek-chat) \u00b7 to run it in Studio and see each step: omega dev\n"}
+{"ts": "2026-12-22T14:00:59+00:00", "event": "tirion_done", "key": "SAMPLE-5", "rc": 0, "tail": "m unittest test_billing -v, failed: couldn't check the instruction files that apply to it\npermission: shell, allowed once without asking\ntool: shell, python3 -m unittest test_billing -v\ntool: shell, python3 -m unittest test_billing -v, failed: couldn't check the instruction files that apply to it\ntool: shell, pwd && ls && python3 -m unittest test_billing -v\ntirion: completed in 9s, 8 tool calls, 2 files, deepseek-chat, 89,037 input and 535 output tokens, $0.001963, session sess_bb18bbd272db0b91\n"}
+{"ts": "2026-12-22T14:26:00+00:00", "event": "scout_fallback", "reason": "SONAR=0, using sample queue"}
+{"ts": "2026-12-22T14:26:00+00:00", "event": "round", "n": 2, "queue": 16}
+{"ts": "2026-12-22T14:26:03+00:00", "event": "omega_pick", "rc": 0, "tail": ",\"at\":\"2026-12-22T14:26:02.957Z\",\"usage\":{\"inputTokens\":388,\"outputTokens\":4,\"totalTokens\":392,\"cacheReadInputTokens\":128}}\n{\"protocol\":\"omega-events/v1\",\"type\":\"run.finished\",\"at\":\"2026-12-22T14:26:02.963Z\",\"status\":\"completed\",\"output\":\"SAMPLE-15\"}\nran tech-debt-night-crew (/home/hatch/workspace/nightshift/omega.agent.json, model deepseek-chat) \u00b7 to run it in Studio and see each step: omega dev\n"}
+{"ts": "2026-12-22T14:26:20+00:00", "event": "tirion_done", "key": "SAMPLE-15", "rc": 0, "tail": "test -q test_reports.py; echo \"pytest_exit=$?\"; python3 -m unittest test_reports -v 2>&1 | tail -8\ntool: shell, cd /home/hatch/workspace/nightshift && python3 -m unittest discover -s sample_target -p 'test_*.py' 2>&1 | tail -5; python3 -m unittest discover -s tests -t . 2>&1 | tail -5\ntool: shell, python3 -m unittest tests.test_crew 2>&1 | tail -5\ntirion: completed in 12s, 8 tool calls, 1 failed, 1 file, deepseek-chat, 84,184 input and 785 output tokens, $0.001348, session sess_38cd6e2fe490b339\n"}
+{"ts": "2026-12-22T14:51:21+00:00", "event": "scout_fallback", "reason": "SONAR=0, using sample queue"}
+{"ts": "2026-12-22T14:51:21+00:00", "event": "round", "n": 3, "queue": 15}
+{"ts": "2026-12-22T14:51:24+00:00", "event": "omega_pick", "rc": 0, "tail": "/v1\",\"type\":\"turn.completed\",\"at\":\"2026-12-22T14:51:24.119Z\",\"usage\":{\"inputTokens\":382,\"outputTokens\":4,\"totalTokens\":386}}\n{\"protocol\":\"omega-events/v1\",\"type\":\"run.finished\",\"at\":\"2026-12-22T14:51:24.124Z\",\"status\":\"completed\",\"output\":\"SAMPLE-2\"}\nran tech-debt-night-crew (/home/hatch/workspace/nightshift/omega.agent.json, model deepseek-chat) \u00b7 to run it in Studio and see each step: omega dev\n"}
+{"ts": "2026-12-22T14:51:40+00:00", "event": "tirion_done", "key": "SAMPLE-2", "rc": 0, "tail": "open('sample_target/billing.py').read())\" && ls tests, failed: exit 127\ntool: shell, sed -n '1,8p' sample_target/billing.py | cat -A | head -8\ntool: shell, python3 -m unittest discover -p 'test_*.py' 2>&1 | tail -20\ntool: shell, python3 -m unittest discover -s tests -p 'test_*.py' 2>&1 | tail -5; git -C /home/hatch/workspace/nightshift diff --stat\ntirion: completed in 11s, 8 tool calls, 1 failed, 1 file, deepseek-chat, 85,298 input and 741 output tokens, $0.001375, session sess_bf15e899f5eedebf\n"}
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/urllib/request.py", line 1344, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+  File "/usr/lib/python3.12/http/client.py", line 1365, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+  File "/usr/lib/python3.12/http/client.py", line 1411, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+  File "/usr/lib/python3.12/http/client.py", line 1360, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "/usr/lib/python3.12/http/client.py", line 1120, in _send_output
+    self.send(msg)
+  File "/usr/lib/python3.12/http/client.py", line 1064, in send
+    self.connect()
+  File "/usr/lib/python3.12/http/client.py", line 1499, in connect
+    super().connect()
+  File "/usr/lib/python3.12/http/client.py", line 1040, in connect
+    self._tunnel()
+  File "/usr/lib/python3.12/http/client.py", line 998, in _tunnel
+    (version, code, message) = response._read_status()
+                               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/http/client.py", line 297, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/socket.py", line 707, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/hatch/workspace/nightshift/crew.py", line 147, in <module>
+    main(rounds=int(os.getenv("ROUNDS", "18")),
+  File "/home/hatch/workspace/nightshift/crew.py", line 140, in main
+    result = fix_issue(issue, target)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/nightshift/crew.py", line 94, in fix_issue
+    gate = gate_status()
+           ^^^^^^^^^^^^^
+  File "/home/hatch/workspace/nightshift/crew.py", line 66, in gate_status
+    return json.load(urllib.request.urlopen(req, timeout=30))["projectStatus"]["status"]
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 515, in open
+    response = self._open(req, data)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 532, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 1392, in https_open
+    return self.do_open(http.client.HTTPSConnection, req,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 1347, in do_open
+    raise URLError(err)
+urllib.error.URLError: <urlopen error timed out>
+AgentSpec valid: omega.agent.json
+{"protocol":"omega-events/v1","type":"run.started","at":"2026-12-22T14:52:32.305Z","run_id":"run_f125adda-cc63-491e-ac12-05ef0d127d16","trace_id":"trace_2c58bd98-92e1-40ad-805f-cf82cc5b55ff"}
+{"protocol":"omega-events/v1","type":"model.delta","at":"2026-12-22T14:52:33.269Z","text":"Plan confirmed: Scout ranks issues, Fixer applies via Tirion with gate-based commit/rollback, checkpoint after each issue, morning report at the "}
+{"protocol":"omega-events/v1","type":"model.delta","at":"2026-12-22T14:52:33.273Z","text":"end."}
+{"protocol":"omega-events/v1","type":"model.completed","at":"2026-12-22T14:52:33.275Z"}
+{"protocol":"omega-events/v1","type":"turn.completed","at":"2026-12-22T14:52:33.279Z","usage":{"inputTokens":196,"outputTokens":32,"totalTokens":228}}
+{"protocol":"omega-events/v1","type":"run.finished","at":"2026-12-22T14:52:33.286Z","status":"completed","output":"Plan confirmed: Scout ranks issues, Fixer applies via Tirion with gate-based commit/rollback, checkpoint after each issue, morning report at the end."}
+ran tech-debt-night-crew (omega.agent.json, model deepseek-chat) · to run it in Studio and see each step: omega dev
+{"ts": "2026-12-22T14:52:33+00:00", "event": "crew_start", "target": "/home/hatch/workspace/nightshift/sample_target", "resumed_done": 3}
+{"ts": "2026-12-22T14:52:33+00:00", "event": "scout_fallback", "reason": "SONAR=0, using sample queue"}
+{"ts": "2026-12-22T14:52:33+00:00", "event": "round", "n": 1, "queue": 15}
+{"ts": "2026-12-22T14:52:35+00:00", "event": "omega_pick", "rc": 0, "tail": "\",\"at\":\"2026-12-22T14:52:35.393Z\",\"usage\":{\"inputTokens\":382,\"outputTokens\":4,\"totalTokens\":386,\"cacheReadInputTokens\":128}}\n{\"protocol\":\"omega-events/v1\",\"type\":\"run.finished\",\"at\":\"2026-12-22T14:52:35.400Z\",\"status\":\"completed\",\"output\":\"SAMPLE-2\"}\nran tech-debt-night-crew (/home/hatch/workspace/nightshift/omega.agent.json, model deepseek-chat) \u00b7 to run it in Studio and see each step: omega dev\n"}
+{"ts": "2026-12-22T14:52:55+00:00", "event": "tirion_done", "key": "SAMPLE-2", "rc": 0, "tail": "rget/test_billing.py; echo \"---compile\"; python3 -m py_compile sample_target/billing.py && echo ok; ls /usr/share/python3* 2>/dev/null; ls sample_target/*.py | head -20\ntool: shell, head -15 sample_target/test_billing.py; echo ---; python3 -c \"import unittest\" && echo has_unittest\ntool: shell, python3 -m unittest test_billing -v 2>&1 | tail -12\ntirion: completed in 16s, 9 tool calls, 1 failed, 1 file, deepseek-chat, 110,734 input and 1,097 output tokens, $0.001377, session sess_a64b52e45ccc9104\n"}
+AgentSpec valid: omega.agent.json
+{"protocol":"omega-events/v1","type":"run.started","at":"2026-12-22T15:05:33.563Z","run_id":"run_a206a915-c091-405b-97be-7614d9b01457","trace_id":"trace_5a0899c8-9be4-4abf-8a50-9012b7cbaff8"}
+{"protocol":"omega-events/v1","type":"model.delta","at":"2026-12-22T15:05:35.036Z","text":"Plan confirmed: Scout ranks open SonarQube issues by severity × fixability and picks the single best next fix, Fixer applies it via Tirion headless, commits only on passing tests plus non-ERROR quality gate (else rolls back with reason recorded), checkpoint after every issue, and I deliver an honest morning report of fixed, rolled back, and "}
+{"protocol":"omega-events/v1","type":"model.delta","at":"2026-12-22T15:05:35.043Z","text":"human-needed."}
+{"protocol":"omega-events/v1","type":"model.completed","at":"2026-12-22T15:05:35.045Z"}
+{"protocol":"omega-events/v1","type":"turn.completed","at":"2026-12-22T15:05:35.049Z","usage":{"inputTokens":196,"outputTokens":75,"totalTokens":271}}
+{"protocol":"omega-events/v1","type":"run.finished","at":"2026-12-22T15:05:35.052Z","status":"completed","output":"Plan confirmed: Scout ranks open SonarQube issues by severity × fixability and picks the single best next fix, Fixer applies it via Tirion headless, commits only on passing tests plus non-ERROR quality gate (else rolls back with reason recorded), checkpoint after every issue, and I deliver an honest morning report of fixed, rolled back, and human-needed."}
+ran tech-debt-night-crew (omega.agent.json, model deepseek-chat) · to run it in Studio and see each step: omega dev
+{"ts": "2026-12-22T15:05:35+00:00", "event": "crew_start", "target": "/home/hatch/workspace/nightshift/sample_target", "resumed_done": 4}
+{"ts": "2026-12-22T15:05:35+00:00", "event": "scout_fallback", "reason": "SONAR=0, using sample queue"}
+{"ts": "2026-12-22T15:05:35+00:00", "event": "round", "n": 1, "queue": 14}
+{"ts": "2026-12-22T15:05:37+00:00", "event": "omega_pick", "rc": 0, "tail": "\",\"at\":\"2026-12-22T15:05:37.217Z\",\"usage\":{\"inputTokens\":383,\"outputTokens\":4,\"totalTokens\":387,\"cacheReadInputTokens\":128}}\n{\"protocol\":\"omega-events/v1\",\"type\":\"run.finished\",\"at\":\"2026-12-22T15:05:37.222Z\",\"status\":\"completed\",\"output\":\"SAMPLE-4\"}\nran tech-debt-night-crew (/home/hatch/workspace/nightshift/omega.agent.json, model deepseek-chat) \u00b7 to run it in Studio and see each step: omega dev\n"}
+{"ts": "2026-12-22T15:05:38+00:00", "event": "tirion_done", "key": "SAMPLE-4", "rc": 1, "tail": "error: cli: Build Provider profile \"deepseek\" is not defined in the admitted settings; select an exact [provider_profiles.<name>] record or omit the override to inherit the configured route. The built-in \"deepseek\" profile has no record here: add [provider_profiles.deepseek] (setup or Config writes one), or select it for one launch with TIRION_BUILD_PROVIDER_PROFILE=deepseek\n  next: run `tirion doctor` to check configuration, credentials, and sandbox\n"}
+AgentSpec valid: omega.agent.json
+{"protocol":"omega-events/v1","type":"run.started","at":"2026-12-22T15:07:58.222Z","run_id":"run_0da8a676-1d6f-4d83-985d-b33fcd48edb3","trace_id":"trace_edb6e3df-dfc3-432d-8073-89796635812d"}
+{"protocol":"omega-events/v1","type":"model.delta","at":"2026-12-22T15:07:59.219Z","text":"Plan confirmed: Scout ranks SonarQube issues, Fixer runs Tirion and commits only on passing tests and non-ERROR gate (else rollback with reason), checkpoint after every issue, honest morning report at the "}
+{"protocol":"omega-events/v1","type":"model.delta","at":"2026-12-22T15:07:59.223Z","text":"end."}
+{"protocol":"omega-events/v1","type":"model.completed","at":"2026-12-22T15:07:59.225Z"}
+{"protocol":"omega-events/v1","type":"turn.completed","at":"2026-12-22T15:07:59.233Z","usage":{"inputTokens":196,"outputTokens":46,"totalTokens":242}}
+{"protocol":"omega-events/v1","type":"run.finished","at":"2026-12-22T15:07:59.236Z","status":"completed","output":"Plan confirmed: Scout ranks SonarQube issues, Fixer runs Tirion and commits only on passing tests and non-ERROR gate (else rollback with reason), checkpoint after every issue, honest morning report at the end."}
+ran tech-debt-night-crew (omega.agent.json, model deepseek-chat) · to run it in Studio and see each step: omega dev
+{"ts": "2026-12-22T15:07:59+00:00", "event": "crew_start", "target": "/home/hatch/workspace/nightshift/sample_target", "resumed_done": 4}
+{"ts": "2026-12-22T15:07:59+00:00", "event": "scout_fallback", "reason": "SONAR=0, using sample queue"}
+{"ts": "2026-12-22T15:07:59+00:00", "event": "round", "n": 1, "queue": 14}
+{"ts": "2026-12-22T15:08:01+00:00", "event": "omega_pick", "rc": 0, "tail": "\",\"at\":\"2026-12-22T15:08:01.382Z\",\"usage\":{\"inputTokens\":383,\"outputTokens\":4,\"totalTokens\":387,\"cacheReadInputTokens\":128}}\n{\"protocol\":\"omega-events/v1\",\"type\":\"run.finished\",\"at\":\"2026-12-22T15:08:01.390Z\",\"status\":\"completed\",\"output\":\"SAMPLE-4\"}\nran tech-debt-night-crew (/home/hatch/workspace/nightshift/omega.agent.json, model deepseek-chat) \u00b7 to run it in Studio and see each step: omega dev\n"}
+{"ts": "2026-12-22T15:08:12+00:00", "event": "tirion_done", "key": "SAMPLE-4", "rc": 0, "tail": "xit 2\ntool: shell, ls tests sample_target && grep -rn \"apply_coupon\" --include=*.py . | head -20\ntool: apply_patch, sample_target/billing.py\ntool: shell, cd /home/hatch/workspace/nightshift/sample_target && python -m pytest -q 2>&1 | tail -5 || python -m unittest discover -q 2>&1 | tail -5\ntool: shell, python3 -m unittest discover -q 2>&1 | tail -5\ntirion: completed in 8s, 6 tool calls, 1 failed, 1 file, deepseek-chat, 59,607 input and 458 output tokens, $0.001045, session sess_cdf02d18bd8e1b7a\n"}
+{"ts": "2026-12-22T15:33:13+00:00", "event": "scout_fallback", "reason": "SONAR=0, using sample queue"}
+{"ts": "2026-12-22T15:33:13+00:00", "event": "round", "n": 2, "queue": 13}
+{"ts": "2026-12-22T15:33:16+00:00", "event": "omega_pick", "rc": 0, "tail": "\",\"at\":\"2026-12-22T15:33:16.028Z\",\"usage\":{\"inputTokens\":383,\"outputTokens\":4,\"totalTokens\":387,\"cacheReadInputTokens\":128}}\n{\"protocol\":\"omega-events/v1\",\"type\":\"run.finished\",\"at\":\"2026-12-22T15:33:16.035Z\",\"status\":\"completed\",\"output\":\"SAMPLE-9\"}\nran tech-debt-night-crew (/home/hatch/workspace/nightshift/omega.agent.json, model deepseek-chat) \u00b7 to run it in Studio and see each step: omega dev\n"}
+{"ts": "2026-12-22T15:33:29+00:00", "event": "tirion_done", "key": "SAMPLE-9", "rc": 0, "tail": "ests/**/*.py\ntool: apply_patch, sample_target/inventory.py\ntool: shell, python -m pytest -q 2>&1 | tail -5\ntool: shell, cd /home/hatch/workspace/nightshift && python3 -m pytest -q 2>&1; echo \"exit=$?\"; python3 -c \"import ast;ast.parse(open('sample_target/inventory.py').read());print('ok')\"\ntool: shell, python3 -m unittest discover -s tests -v 2>&1 | tail -20\ntirion: completed in 8s, 6 tool calls, 1 file, deepseek-chat, 58,690 input and 454 output tokens, $0.001016, session sess_25397a9e0ef4f55c\n"}
+{"ts": "2026-12-22T15:58:29+00:00", "event": "scout_fallback", "reason": "SONAR=0, using sample queue"}
+{"ts": "2026-12-22T15:58:29+00:00", "event": "round", "n": 3, "queue": 12}
+{"ts": "2026-12-22T15:58:32+00:00", "event": "omega_pick", "rc": 0, "tail": ",\"at\":\"2026-12-22T15:58:32.259Z\",\"usage\":{\"inputTokens\":381,\"outputTokens\":4,\"totalTokens\":385,\"cacheReadInputTokens\":128}}\n{\"protocol\":\"omega-events/v1\",\"type\":\"run.finished\",\"at\":\"2026-12-22T15:58:32.264Z\",\"status\":\"completed\",\"output\":\"SAMPLE-10\"}\nran tech-debt-night-crew (/home/hatch/workspace/nightshift/omega.agent.json, model deepseek-chat) \u00b7 to run it in Studio and see each step: omega dev\n"}
+{"ts": "2026-12-22T15:58:44+00:00", "event": "tirion_done", "key": "SAMPLE-1", "rc": 0, "tail": "ol: shell, ls; ls tests sample_target; grep -rn \"unused_flag\" . --include=*.py --include=*.md --include=*.sh --include=*.json\ntool: read_slice, sample_target/test_app.py\ntool: read_slice, sample_target/test_users.py\ntool: apply_patch, sample_target/app.py\ntool: shell, python -m unittest discover -v 2>&1 | tail -5\ntool: shell, python3 -m unittest discover -v\ntirion: completed in 8s, 7 tool calls, 3 files, deepseek-chat, 59,161 input and 524 output tokens, $0.001110, session sess_4aea74133df46eff\n"}
+{"ts": "2026-12-22T15:59:14+00:00", "event": "gate_check_failed", "attempt": 1, "error": "<urlopen error timed out>"}
+{"ts": "2026-12-22T16:00:04+00:00", "event": "gate_check_failed", "attempt": 2, "error": "<urlopen error timed out>"}
+{"ts": "2026-12-22T16:00:54+00:00", "event": "gate_check_failed", "attempt": 3, "error": "<urlopen error timed out>"}
+{"ts": "2026-12-22T16:25:55+00:00", "event": "scout_fallback", "reason": "SONAR=0, using sample queue"}
+{"ts": "2026-12-22T16:25:55+00:00", "event": "round", "n": 4, "queue": 11}
+{"ts": "2026-12-22T16:25:57+00:00", "event": "omega_pick", "rc": 0, "tail": "v1\",\"type\":\"turn.completed\",\"at\":\"2026-12-22T16:25:57.439Z\",\"usage\":{\"inputTokens\":379,\"outputTokens\":4,\"totalTokens\":383}}\n{\"protocol\":\"omega-events/v1\",\"type\":\"run.finished\",\"at\":\"2026-12-22T16:25:57.447Z\",\"status\":\"completed\",\"output\":\"SAMPLE-12\"}\nran tech-debt-night-crew (/home/hatch/workspace/nightshift/omega.agent.json, model deepseek-chat) \u00b7 to run it in Studio and see each step: omega dev\n"}
+{"ts": "2026-12-22T16:26:12+00:00", "event": "tirion_done", "key": "SAMPLE-12", "rc": 0, "tail": "orkspace/nightshift && python -m pytest -q 2>&1 | tail -20; cd sample_target && python -m unittest test_users -v 2>&1 | tail -20\ntool: shell, cd /home/hatch/workspace/nightshift && python3 -m pytest -q 2>&1 | tail -20; cd sample_target && python3 -m unittest test_users -v 2>&1 | tail -20\ntool: shell, python3 -m unittest discover -s tests -v 2>&1 | tail -15\ntirion: completed in 10s, 8 tool calls, 2 files, deepseek-chat, 71,781 input and 604 output tokens, $0.001186, session sess_64dc352e5ead2eb6\n"}
+{"ts": "2026-12-22T16:26:42+00:00", "event": "gate_check_failed", "attempt": 1, "error": "<urlopen error timed out>"}
+=== resume 2026-12-22T16:29:13Z ROUNDS=11 INTERVAL_S=1260 ===
+AgentSpec valid: omega.agent.json
+{"protocol":"omega-events/v1","type":"run.started","at":"2026-12-22T16:29:16.345Z","run_id":"run_b6a57dd9-0967-43f9-8b1c-e50e295f9af0","trace_id":"trace_70018829-3437-4fcb-8a28-c7ed03587bb6"}
+{"protocol":"omega-events/v1","type":"model.delta","at":"2026-12-22T16:29:17.214Z","text":"Confirmed: Scout ranks issues, Fixer runs Tirion, tests + SonarQube gate decide commit vs rollback, checkpoint after each issue, morning report at end — starting "}
+{"protocol":"omega-events/v1","type":"model.delta","at":"2026-12-22T16:29:17.219Z","text":"now."}
+{"protocol":"omega-events/v1","type":"model.completed","at":"2026-12-22T16:29:17.221Z"}
+{"protocol":"omega-events/v1","type":"turn.completed","at":"2026-12-22T16:29:17.226Z","usage":{"inputTokens":196,"outputTokens":38,"totalTokens":234}}
+{"protocol":"omega-events/v1","type":"run.finished","at":"2026-12-22T16:29:17.232Z","status":"completed","output":"Confirmed: Scout ranks issues, Fixer runs Tirion, tests + SonarQube gate decide commit vs rollback, checkpoint after each issue, morning report at end — starting now."}
+ran tech-debt-night-crew (omega.agent.json, model deepseek-chat) · to run it in Studio and see each step: omega dev
+{"ts": "2026-12-22T16:29:17+00:00", "event": "crew_start", "target": "/home/hatch/workspace/nightshift/sample_target", "resumed_done": 7}
+{"ts": "2026-12-22T16:29:17+00:00", "event": "scout_fallback", "reason": "SONAR=0, using sample queue"}
+{"ts": "2026-12-22T16:29:17+00:00", "event": "round", "n": 1, "queue": 11}
+{"ts": "2026-12-22T16:29:19+00:00", "event": "omega_pick", "rc": 0, "tail": ",\"at\":\"2026-12-22T16:29:19.516Z\",\"usage\":{\"inputTokens\":379,\"outputTokens\":4,\"totalTokens\":383,\"cacheReadInputTokens\":128}}\n{\"protocol\":\"omega-events/v1\",\"type\":\"run.finished\",\"at\":\"2026-12-22T16:29:19.521Z\",\"status\":\"completed\",\"output\":\"SAMPLE-10\"}\nran tech-debt-night-crew (/home/hatch/workspace/nightshift/omega.agent.json, model deepseek-chat) \u00b7 to run it in Studio and see each step: omega dev\n"}
+{"ts": "2026-12-22T16:29:35+00:00", "event": "tirion_done", "key": "SAMPLE-10", "rc": 0, "tail": "hell, cd /home/hatch/workspace/nightshift && python3 -m pytest -q 2>&1 | tail -5; echo \"pytest-exit:${PIPESTATUS[0]}\"; python3 -c \"import sample_target.users as u; print(u.valid_email(None), u.valid_email('a@b.co'), u.valid_username('ab'), u.valid_username('abc'))\"\ntool: shell, python3 -m pytest -q\ntool: shell, python3 -m pytest -q, failed: exit 1\ntirion: completed in 12s, 7 tool calls, 2 failed, 1 file, deepseek-chat, 83,673 input and 942 output tokens, $0.001405, session sess_c3c9f222d24d3064\n"}
+{"ts": "2026-12-22T16:50:36+00:00", "event": "scout_fallback", "reason": "SONAR=0, using sample queue"}
+{"ts": "2026-12-22T16:50:36+00:00", "event": "round", "n": 2, "queue": 10}
+{"ts": "2026-12-22T16:50:39+00:00", "event": "omega_pick", "rc": 0, "tail": ",\"at\":\"2026-12-22T16:50:38.989Z\",\"usage\":{\"inputTokens\":381,\"outputTokens\":4,\"totalTokens\":385,\"cacheReadInputTokens\":128}}\n{\"protocol\":\"omega-events/v1\",\"type\":\"run.finished\",\"at\":\"2026-12-22T16:50:38.999Z\",\"status\":\"completed\",\"output\":\"SAMPLE-11\"}\nran tech-debt-night-crew (/home/hatch/workspace/nightshift/omega.agent.json, model deepseek-chat) \u00b7 to run it in Studio and see each step: omega dev\n"}
+{"ts": "2026-12-22T16:50:56+00:00", "event": "tirion_done", "key": "SAMPLE-11", "rc": 0, "tail": "test -q 2>&1 | tail -20\ntool: shell, ls tests && python -m pytest -q 2>&1 | tail -20, failed: exit 2\ntool: shell, ls -a; ls tests | head -50\ntool: shell, python -m pytest -q 2>&1 | tail -20\ntool: shell, python3 -m pytest -q\ntool: shell, python3 -m pytest -q, failed: exit 1\ntool: shell, python3 -m unittest discover -p 'test_*.py' -v 2>&1 | tail -30\ntirion: completed in 12s, 7 tool calls, 2 failed, 1 file, deepseek-chat, 83,173 input and 570 output tokens, $0.001218, session sess_943fed0a3c9258eb\n"}
+=== resume2 2026-12-22T17:02:00Z ROUNDS=9 INTERVAL_S=1350 (runtime restart recovery) ===
+AgentSpec valid: omega.agent.json
+{"protocol":"omega-events/v1","type":"run.started","at":"2026-12-22T17:02:03.317Z","run_id":"run_d1a522e1-d487-45b3-bf29-6087949a222f","trace_id":"trace_77a31d15-1abf-4ede-9e7b-e189227a8be5"}
+{"protocol":"omega-events/v1","type":"model.delta","at":"2026-12-22T17:02:04.320Z","text":"Plan confirmed: Scout ranks open SonarQube issues by severity × fixability and picks one, Fixer applies the smallest safe change via Tirion headless, commit only on passing tests and non-ERROR gate else rollback with reason recorded, checkpoint after every issue, and an honest morning report at the "}
+{"protocol":"omega-events/v1","type":"model.delta","at":"2026-12-22T17:02:04.325Z","text":"end."}
+{"protocol":"omega-events/v1","type":"model.completed","at":"2026-12-22T17:02:04.329Z"}
+{"protocol":"omega-events/v1","type":"turn.completed","at":"2026-12-22T17:02:04.333Z","usage":{"inputTokens":196,"outputTokens":64,"totalTokens":260}}
+{"protocol":"omega-events/v1","type":"run.finished","at":"2026-12-22T17:02:04.337Z","status":"completed","output":"Plan confirmed: Scout ranks open SonarQube issues by severity × fixability and picks one, Fixer applies the smallest safe change via Tirion headless, commit only on passing tests and non-ERROR gate else rollback with reason recorded, checkpoint after every issue, and an honest morning report at the end."}
+ran tech-debt-night-crew (omega.agent.json, model deepseek-chat) · to run it in Studio and see each step: omega dev
+{"ts": "2026-12-22T17:02:04+00:00", "event": "crew_start", "target": "/home/hatch/workspace/nightshift/sample_target", "resumed_done": 9}
+{"ts": "2026-12-22T17:02:04+00:00", "event": "scout_fallback", "reason": "SONAR=0, using sample queue"}
+{"ts": "2026-12-22T17:02:04+00:00", "event": "round", "n": 1, "queue": 9}
+{"ts": "2026-12-22T17:02:06+00:00", "event": "omega_pick", "rc": 0, "tail": ",\"at\":\"2026-12-22T17:02:06.331Z\",\"usage\":{\"inputTokens\":384,\"outputTokens\":4,\"totalTokens\":388,\"cacheReadInputTokens\":128}}\n{\"protocol\":\"omega-events/v1\",\"type\":\"run.finished\",\"at\":\"2026-12-22T17:02:06.342Z\",\"status\":\"completed\",\"output\":\"SAMPLE-12\"}\nran tech-debt-night-crew (/home/hatch/workspace/nightshift/omega.agent.json, model deepseek-chat) \u00b7 to run it in Studio and see each step: omega dev\n"}
+{"ts": "2026-12-22T17:02:24+00:00", "event": "tirion_done", "key": "SAMPLE-12", "rc": 0, "tail": "y_patch, sample_target/users.py\ntool: read_slice, sample_target/users.py\ntool: shell, python3 -m pytest sample_target -q 2>&1 | tail -20\ntool: shell, python3 -m unittest discover -p 'test_*.py' -v 2>&1 | tail -30\ntool: apply_patch, sample_target/users.py\ntool: shell, sed -n '23,26p' users.py && python3 -m unittest discover -p 'test_*.py' 2>&1 | tail -5\ntirion: completed in 15s, 10 tool calls, 2 files, deepseek-chat, 112,508 input and 1,214 output tokens, $0.001879, session sess_57e0ed4a205b829e\n"}
+{"ts": "2026-12-22T17:24:55+00:00", "event": "scout_fallback", "reason": "SONAR=0, using sample queue"}
+{"ts": "2026-12-22T17:24:55+00:00", "event": "round", "n": 2, "queue": 8}
+{"ts": "2026-12-22T17:24:58+00:00", "event": "omega_pick", "rc": 0, "tail": "\",\"at\":\"2026-12-22T17:24:58.341Z\",\"usage\":{\"inputTokens\":383,\"outputTokens\":4,\"totalTokens\":387,\"cacheReadInputTokens\":128}}\n{\"protocol\":\"omega-events/v1\",\"type\":\"run.finished\",\"at\":\"2026-12-22T17:24:58.346Z\",\"status\":\"completed\",\"output\":\"SAMPLE-8\"}\nran tech-debt-night-crew (/home/hatch/workspace/nightshift/omega.agent.json, model deepseek-chat) \u00b7 to run it in Studio and see each step: omega dev\n"}
+{"ts": "2026-12-22T17:25:14+00:00", "event": "tirion_done", "key": "SAMPLE-8", "rc": 0, "tail": "est_inventory.py 2>&1 | tail -5 || python3 -m unittest -v test_inventory.py\ntool: shell, cd /home/hatch/workspace/nightshift/sample_target && python3 test_inventory.py -v 2>&1 | tail -15; cd /home/hatch/workspace/nightshift && python3 -m unittest discover -s tests -v 2>&1 | tail -8\ntool: shell, python3 -m unittest test_inventory -v 2>&1 | tail -12\ntirion: completed in 11s, 9 tool calls, 1 failed, 1 file, deepseek-chat, 84,246 input and 694 output tokens, $0.001324, session sess_e2ec4c2182651f3f\n"}
+{"ts": "2026-12-22T17:47:45+00:00", "event": "scout_fallback", "reason": "SONAR=0, using sample queue"}
+{"ts": "2026-12-22T17:47:45+00:00", "event": "round", "n": 3, "queue": 7}
+{"ts": "2026-12-22T17:47:48+00:00", "event": "omega_pick", "rc": 0, "tail": ",\"at\":\"2026-12-22T17:47:47.858Z\",\"usage\":{\"inputTokens\":382,\"outputTokens\":4,\"totalTokens\":386,\"cacheReadInputTokens\":128}}\n{\"protocol\":\"omega-events/v1\",\"type\":\"run.finished\",\"at\":\"2026-12-22T17:47:47.862Z\",\"status\":\"completed\",\"output\":\"SAMPLE-14\"}\nran tech-debt-night-crew (/home/hatch/workspace/nightshift/omega.agent.json, model deepseek-chat) \u00b7 to run it in Studio and see each step: omega dev\n"}
+{"ts": "2026-12-22T17:48:02+00:00", "event": "tirion_done", "key": "SAMPLE-14", "rc": 0, "tail": "ice, sample_target/test_reports.py\ntool: apply_patch, sample_target/reports.py\ntool: shell, python3 -m unittest discover -s sample_target -p 'test_*.py' 2>&1 | tail -5 && python3 -m unittest discover -s tests -t . 2>&1 | tail -5\ntool: shell, cd /home/hatch/workspace/nightshift && python3 -m unittest tests.test_crew 2>&1 | tail -8; git diff --stat\ntirion: completed in 10s, 7 tool calls, 1 failed, 2 files, deepseek-chat, 74,788 input and 747 output tokens, $0.001386, session sess_64251270943af323\n"}
+{"ts": "2026-12-22T17:48:32+00:00", "event": "gate_check_failed", "attempt": 1, "error": "<urlopen error timed out>"}
+{"ts": "2026-12-22T17:49:22+00:00", "event": "gate_check_failed", "attempt": 2, "error": "<urlopen error timed out>"}
+{"ts": "2026-12-22T17:50:12+00:00", "event": "gate_check_failed", "attempt": 3, "error": "<urlopen error timed out>"}
+{"ts": "2026-12-22T18:12:43+00:00", "event": "scout_fallback", "reason": "SONAR=0, using sample queue"}
+{"ts": "2026-12-22T18:12:43+00:00", "event": "round", "n": 4, "queue": 6}
+{"ts": "2026-12-22T18:12:45+00:00", "event": "omega_pick", "rc": 0, "tail": "v1\",\"type\":\"turn.completed\",\"at\":\"2026-12-22T18:12:45.599Z\",\"usage\":{\"inputTokens\":384,\"outputTokens\":4,\"totalTokens\":388}}\n{\"protocol\":\"omega-events/v1\",\"type\":\"run.finished\",\"at\":\"2026-12-22T18:12:45.604Z\",\"status\":\"completed\",\"output\":\"SAMPLE-17\"}\nran tech-debt-night-crew (/home/hatch/workspace/nightshift/omega.agent.json, model deepseek-chat) \u00b7 to run it in Studio and see each step: omega dev\n"}
+{"ts": "2026-12-22T18:13:02+00:00", "event": "tirion_done", "key": "SAMPLE-17", "rc": 0, "tail": "m unittest test_reports -v 2>&1 | tail -20, failed: couldn't check the instruction files that apply to it\ntool: shell, python -m unittest test_reports -v 2>&1 | tail -20\ntool: shell, python3 -m unittest test_reports -v\ntool: shell, python3 -m unittest discover -p 'test_*.py' 2>&1; cd .. && python3 -m unittest discover -s tests -p 'test_*.py' 2>&1 | tail -5\ntirion: completed in 11s, 8 tool calls, 2 files, deepseek-chat, 84,911 input and 901 output tokens, $0.001413, session sess_4b525ac9d9df85ac\n"}
+{"ts": "2026-12-22T18:13:32+00:00", "event": "gate_check_failed", "attempt": 1, "error": "<urlopen error timed out>"}
+{"ts": "2026-12-22T18:14:22+00:00", "event": "gate_check_failed", "attempt": 2, "error": "<urlopen error timed out>"}
+{"ts": "2026-12-22T18:15:12+00:00", "event": "gate_check_failed", "attempt": 3, "error": "<urlopen error timed out>"}
+{"ts": "2026-12-22T18:37:42+00:00", "event": "scout_fallback", "reason": "SONAR=0, using sample queue"}
+{"ts": "2026-12-22T18:37:42+00:00", "event": "round", "n": 5, "queue": 5}
+{"ts": "2026-12-22T18:37:44+00:00", "event": "omega_pick", "rc": 0, "tail": ",\"at\":\"2026-12-22T18:37:44.843Z\",\"usage\":{\"inputTokens\":385,\"outputTokens\":4,\"totalTokens\":389,\"cacheReadInputTokens\":128}}\n{\"protocol\":\"omega-events/v1\",\"type\":\"run.finished\",\"at\":\"2026-12-22T18:37:44.848Z\",\"status\":\"completed\",\"output\":\"SAMPLE-16\"}\nran tech-debt-night-crew (/home/hatch/workspace/nightshift/omega.agent.json, model deepseek-chat) \u00b7 to run it in Studio and see each step: omega dev\n"}
+{"ts": "2026-12-22T18:38:00+00:00", "event": "tirion_done", "key": "SAMPLE-16", "rc": 0, "tail": "t tests -q\ntool: shell, cd sample_target && python -m pytest test_billing.py -q; cd .. && python -m pytest tests -q, failed: exit 127\ntool: shell, pwd; python3 -m pytest sample_target/test_billing.py -q 2>&1 | tail -5\ntool: shell, python3 -m unittest test_billing -v 2>&1 | tail -15; cd .. && python3 -m unittest discover -s tests -q 2>&1 | tail -5\ntirion: completed in 10s, 8 tool calls, 1 failed, 2 files, deepseek-chat, 85,928 input and 867 output tokens, $0.001435, session sess_12b180dae33ed805\n"}
+{"ts": "2026-12-22T18:38:30+00:00", "event": "gate_check_failed", "attempt": 1, "error": "<urlopen error timed out>"}
+{"ts": "2026-12-22T18:39:20+00:00", "event": "gate_check_failed", "attempt": 2, "error": "<urlopen error timed out>"}
+{"ts": "2026-12-22T18:40:10+00:00", "event": "gate_check_failed", "attempt": 3, "error": "<urlopen error timed out>"}
+{"ts": "2026-12-22T19:02:40+00:00", "event": "scout_fallback", "reason": "SONAR=0, using sample queue"}
+{"ts": "2026-12-22T19:02:40+00:00", "event": "round", "n": 6, "queue": 4}
+{"ts": "2026-12-22T19:02:42+00:00", "event": "omega_pick", "rc": 0, "tail": "v1\",\"type\":\"turn.completed\",\"at\":\"2026-12-22T19:02:42.663Z\",\"usage\":{\"inputTokens\":344,\"outputTokens\":4,\"totalTokens\":348}}\n{\"protocol\":\"omega-events/v1\",\"type\":\"run.finished\",\"at\":\"2026-12-22T19:02:42.666Z\",\"status\":\"completed\",\"output\":\"SAMPLE-18\"}\nran tech-debt-night-crew (/home/hatch/workspace/nightshift/omega.agent.json, model deepseek-chat) \u00b7 to run it in Studio and see each step: omega dev\n"}
+{"ts": "2026-12-22T19:02:56+00:00", "event": "tirion_done", "key": "SAMPLE-18", "rc": 0, "tail": "tests/test_crew.py\ntool: grep, age_group\ntool: apply_patch, sample_target/users.py\ntool: shell, cd /home/hatch/workspace/nightshift && python -m unittest discover -s sample_target -p 'test_*.py' -v 2>&1 | tail -5; python -m pytest tests/test_crew.py -q 2>&1 | tail -3\ntool: shell, python3 -m unittest discover -s sample_target -p 'test_*.py' -v 2>&1 | tail -8\ntirion: completed in 9s, 7 tool calls, 2 files, deepseek-chat, 71,499 input and 722 output tokens, $0.001234, session sess_84ec37203fc7dcdf\n"}
+{"ts": "2026-12-22T19:03:26+00:00", "event": "gate_check_failed", "attempt": 1, "error": "<urlopen error timed out>"}
+=== resume3 2026-12-22T19:03:58Z ROUNDS=4 INTERVAL_S=1200 (runtime restart recovery) ===
+AgentSpec valid: omega.agent.json
+{"protocol":"omega-events/v1","type":"run.started","at":"2026-12-22T19:04:01.219Z","run_id":"run_35d5fe2f-a567-4230-88f1-95694effdb3b","trace_id":"trace_1f26eebb-4a10-4650-bdf8-a4d6c0baabcd"}
+{"protocol":"omega-events/v1","type":"model.delta","at":"2026-12-22T19:04:02.311Z","text":"Plan confirmed: Scout ranks, Tirion fixes, tests+gate decide commit/rollback, checkpoint per issue, honest morning "}
+{"protocol":"omega-events/v1","type":"model.delta","at":"2026-12-22T19:04:02.317Z","text":"report."}
+{"protocol":"omega-events/v1","type":"model.completed","at":"2026-12-22T19:04:02.319Z"}
+{"protocol":"omega-events/v1","type":"turn.completed","at":"2026-12-22T19:04:02.325Z","usage":{"inputTokens":196,"outputTokens":27,"totalTokens":223}}
+{"protocol":"omega-events/v1","type":"run.finished","at":"2026-12-22T19:04:02.334Z","status":"completed","output":"Plan confirmed: Scout ranks, Tirion fixes, tests+gate decide commit/rollback, checkpoint per issue, honest morning report."}
+ran tech-debt-night-crew (omega.agent.json, model deepseek-chat) · to run it in Studio and see each step: omega dev
+{"ts": "2026-12-22T19:04:02+00:00", "event": "crew_start", "target": "/home/hatch/workspace/nightshift/sample_target", "resumed_done": 14}
+{"ts": "2026-12-22T19:04:02+00:00", "event": "scout_fallback", "reason": "SONAR=0, using sample queue"}
+{"ts": "2026-12-22T19:04:02+00:00", "event": "round", "n": 1, "queue": 4}
+{"ts": "2026-12-22T19:04:04+00:00", "event": "omega_pick", "rc": 0, "tail": "\",\"at\":\"2026-12-22T19:04:04.410Z\",\"usage\":{\"inputTokens\":344,\"outputTokens\":4,\"totalTokens\":348,\"cacheReadInputTokens\":128}}\n{\"protocol\":\"omega-events/v1\",\"type\":\"run.finished\",\"at\":\"2026-12-22T19:04:04.415Z\",\"status\":\"completed\",\"output\":\"SAMPLE-7\"}\nran tech-debt-night-crew (/home/hatch/workspace/nightshift/omega.agent.json, model deepseek-chat) \u00b7 to run it in Studio and see each step: omega dev\n"}
+{"ts": "2026-12-22T19:04:17+00:00", "event": "tirion_done", "key": "SAMPLE-7", "rc": 0, "tail": "ple_target && python -m pytest -q test_inventory.py 2>&1 | tail -5; cd .. && python -m pytest -q 2>&1 | tail -5\ntool: shell, python3 -m unittest test_inventory -v 2>&1 | tail -20\ntool: shell, python3 -m unittest discover -p 'test_*.py' 2>&1 | tail -5; cd /home/hatch/workspace/nightshift && python3 -m unittest discover -s tests -p 'test_*.py' 2>&1 | tail -5\ntirion: completed in 10s, 8 tool calls, 2 files, deepseek-chat, 73,043 input and 767 output tokens, $0.001324, session sess_7ed369ad387b8b1b\n"}
+{"ts": "2026-12-22T19:24:18+00:00", "event": "scout_fallback", "reason": "SONAR=0, using sample queue"}
+{"ts": "2026-12-22T19:24:18+00:00", "event": "round", "n": 2, "queue": 3}
+{"ts": "2026-12-22T19:24:21+00:00", "event": "omega_pick", "rc": 0, "tail": ",\"at\":\"2026-12-22T19:24:21.625Z\",\"usage\":{\"inputTokens\":303,\"outputTokens\":4,\"totalTokens\":307,\"cacheReadInputTokens\":128}}\n{\"protocol\":\"omega-events/v1\",\"type\":\"run.finished\",\"at\":\"2026-12-22T19:24:21.629Z\",\"status\":\"completed\",\"output\":\"SAMPLE-18\"}\nran tech-debt-night-crew (/home/hatch/workspace/nightshift/omega.agent.json, model deepseek-chat) \u00b7 to run it in Studio and see each step: omega dev\n"}
+{"ts": "2026-12-22T19:24:37+00:00", "event": "tirion_done", "key": "SAMPLE-18", "rc": 0, "tail": "le_target/users.py\npermission: shell, allowed once without asking\ntool: shell, python -m unittest test_users -v 2>&1 | tail -5\ntool: shell, python -m unittest test_users -v 2>&1 | tail -5, failed: couldn't check the instruction files that apply to it\ntool: shell, python -m unittest test_users -v 2>&1 | tail -12\ntool: shell, python3 -m unittest test_users -v\ntirion: completed in 10s, 8 tool calls, 1 file, deepseek-chat, 84,749 input and 868 output tokens, $0.001444, session sess_e7ac02443e7a81da\n"}
+{"ts": "2026-12-22T19:44:38+00:00", "event": "scout_fallback", "reason": "SONAR=0, using sample queue"}
+{"ts": "2026-12-22T19:44:38+00:00", "event": "round", "n": 3, "queue": 2}
+{"ts": "2026-12-22T19:44:41+00:00", "event": "omega_pick", "rc": 0, "tail": ",\"at\":\"2026-12-22T19:44:41.084Z\",\"usage\":{\"inputTokens\":265,\"outputTokens\":4,\"totalTokens\":269,\"cacheReadInputTokens\":128}}\n{\"protocol\":\"omega-events/v1\",\"type\":\"run.finished\",\"at\":\"2026-12-22T19:44:41.088Z\",\"status\":\"completed\",\"output\":\"SAMPLE-13\"}\nran tech-debt-night-crew (/home/hatch/workspace/nightshift/omega.agent.json, model deepseek-chat) \u00b7 to run it in Studio and see each step: omega dev\n"}
+{"ts": "2026-12-22T19:45:04+00:00", "event": "tirion_done", "key": "SAMPLE-13", "rc": 0, "tail": "at apply to it\ntool: shell, python3 -m unittest discover 2>&1 | tail -4; python3 -c \" import sys; sys.path.insert(0,'.') from users import hash_password h=hash_password('pw'); print(len(h), h[:16]) print(hash_password('pw','s')!=h) try: hash_password(None) except TypeError as e: print('TypeError:', e)\"\ntool: read_slice, sample_target/users.py\ntirion: completed in 18s, 14 tool calls, 2 failed, 2 files, deepseek-chat, 149,040 input and 2,051 output tokens, $0.002706, session sess_ee319f07de947be1\n"}
+{"ts": "2026-12-22T19:45:34+00:00", "event": "gate_check_failed", "attempt": 1, "error": "<urlopen error timed out>"}
+{"ts": "2026-12-22T19:46:24+00:00", "event": "gate_check_failed", "attempt": 2, "error": "<urlopen error timed out>"}
+{"ts": "2026-12-22T19:47:14+00:00", "event": "gate_check_failed", "attempt": 3, "error": "<urlopen error timed out>"}
+{"ts": "2026-12-22T20:07:14+00:00", "event": "scout_fallback", "reason": "SONAR=0, using sample queue"}
+{"ts": "2026-12-22T20:07:14+00:00", "event": "round", "n": 4, "queue": 1}
+{"ts": "2026-12-22T20:07:17+00:00", "event": "omega_pick", "rc": 0, "tail": "/v1\",\"type\":\"turn.completed\",\"at\":\"2026-12-22T20:07:16.834Z\",\"usage\":{\"inputTokens\":227,\"outputTokens\":4,\"totalTokens\":231}}\n{\"protocol\":\"omega-events/v1\",\"type\":\"run.finished\",\"at\":\"2026-12-22T20:07:16.841Z\",\"status\":\"completed\",\"output\":\"SAMPLE-6\"}\nran tech-debt-night-crew (/home/hatch/workspace/nightshift/omega.agent.json, model deepseek-chat) \u00b7 to run it in Studio and see each step: omega dev\n"}
+{"ts": "2026-12-22T20:07:29+00:00", "event": "tirion_done", "key": "SAMPLE-6", "rc": 0, "tail": "ll, ls -R /home/hatch/workspace/nightshift/tests /home/hatch/workspace/nightshift/sample_target\ntool: read_slice, sample_target/test_billing.py\ntool: grep, refund_total|invoice_total\ntool: apply_patch, sample_target/billing.py\ntool: shell, python -m unittest discover -p 'test_*.py' 2>&1 | tail -5\ntool: shell, python3 -m unittest discover -p 'test_*.py' 2>&1\ntirion: completed in 8s, 7 tool calls, 2 files, deepseek-chat, 61,675 input and 659 output tokens, $0.001246, session sess_66e68e3538b9990b\n"}
+{"ts": "2026-12-22T20:08:00+00:00", "event": "gate_check_failed", "attempt": 1, "error": "<urlopen error timed out>"}
+{"ts": "2026-12-22T20:08:50+00:00", "event": "gate_check_failed", "attempt": 2, "error": "<urlopen error timed out>"}
+{"ts": "2026-12-22T20:09:40+00:00", "event": "gate_check_failed", "attempt": 3, "error": "<urlopen error timed out>"}
+{"ts": "2026-12-22T20:10:10+00:00", "event": "gate_check_failed", "attempt": 1, "error": "<urlopen error timed out>"}
+{"ts": "2026-12-22T20:11:00+00:00", "event": "gate_check_failed", "attempt": 2, "error": "<urlopen error timed out>"}
+{"ts": "2026-12-22T20:11:50+00:00", "event": "gate_check_failed", "attempt": 3, "error": "<urlopen error timed out>"}
+{"ts": "2026-12-22T20:11:50+00:00", "event": "morning_report", "path": "/home/hatch/workspace/nightshift/runs/morning-report-20261222.md"}
+{"ts": "2026-12-22T20:11:50+00:00", "event": "crew_done", "processed": 18}
