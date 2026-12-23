@@ -1,5 +1,6 @@
 """User account helpers (legacy)."""
 import hashlib
+import secrets
 
 
 def valid_email(email):
@@ -37,12 +38,19 @@ _SCRYPT_R = 8
 _SCRYPT_P = 1
 
 
-def hash_password(password, salt=""):
-    if not isinstance(password, str) or not isinstance(salt, str):
-        raise TypeError("password and salt must be str")
+def hash_password(password, salt=None):
+    if not isinstance(password, str):
+        raise TypeError("password must be str")
+    if salt is None:
+        # Unpredictable per-password salt (Sonar python:S2053).
+        salt_bytes = secrets.token_bytes(16)
+    elif isinstance(salt, str):
+        salt_bytes = salt.encode()
+    else:
+        raise TypeError("salt must be str or None")
     return hashlib.scrypt(
-        (salt + password).encode(),
-        salt=b"",
+        password.encode(),
+        salt=salt_bytes,
         n=_SCRYPT_N,
         r=_SCRYPT_R,
         p=_SCRYPT_P,
